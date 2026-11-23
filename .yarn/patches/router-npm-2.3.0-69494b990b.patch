@@ -1,5 +1,5 @@
 diff --git a/index.js b/index.js
-index 4358aeb..29ee24a 100644
+index 7ce869de07727fb575a223107a36e050027c3f2f..6ccff76f41f746a1af0b5a9d037d7f225925a144 100644
 --- a/index.js
 +++ b/index.js
 @@ -1,3 +1,7 @@
@@ -10,19 +10,19 @@ index 4358aeb..29ee24a 100644
  /*!
   * router
   * Copyright(c) 2013 Roman Shtylman
-@@ -166,9 +170,9 @@ Router.prototype.handle = function handle (req, res, callback) {
+@@ -167,9 +171,9 @@ Router.prototype.handle = function handle (req, res, callback) {
    const stack = this.stack
  
    // manage inter-router variables
 -  const parentParams = req.params
 +  const parentParams = rawParams(req)
    const parentUrl = req.baseUrl || ''
--  let done = restore(callback, req, 'baseUrl', 'next', 'params')
-+  let done = restore(callback, req, 'baseUrl', 'next', paramsProp(req))
+-  let done = restore(callback, req, 'baseUrl', 'next', 'params', matchedRoute)
++  let done = restore(callback, req, 'baseUrl', 'next', paramsProp(req), matchedRoute)
  
    // setup next layer
    req.next = next
-@@ -602,7 +606,7 @@ function processParams (params, layer, called, req, res, done) {
+@@ -639,7 +643,7 @@ function processParams (params, layer, keys, called, req, res, done) {
  
      paramIndex = 0
      key = keys[i++]
@@ -31,7 +31,7 @@ index 4358aeb..29ee24a 100644
      paramCallbacks = params[key]
      paramCalled = called[key]
  
-@@ -614,7 +618,7 @@ function processParams (params, layer, called, req, res, done) {
+@@ -651,7 +655,7 @@ function processParams (params, layer, keys, called, req, res, done) {
      if (paramCalled && (paramCalled.match === paramVal ||
        (paramCalled.error && paramCalled.error !== 'route'))) {
        // restore value
@@ -40,7 +40,7 @@ index 4358aeb..29ee24a 100644
  
        // next param
        return param(paramCalled.error)
-@@ -634,7 +638,7 @@ function processParams (params, layer, called, req, res, done) {
+@@ -671,7 +675,7 @@ function processParams (params, layer, keys, called, req, res, done) {
      const fn = paramCallbacks[paramIndex++]
  
      // store updated value

@@ -18,7 +18,7 @@
     "types:check": "node ../../tools/type-check.mjs --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1165.0",
+    "@aws-sdk/client-s3": "^3.1173.0",
     "@overleaf/logger": "workspace:*",
     "@overleaf/metrics": "workspace:*",
     "@overleaf/o-error": "workspace:*",
@@ -28,27 +28,27 @@
     "@overleaf/validation-tools": "workspace:*",
     "bunyan": "^1.8.15",
     "express": "5.3.0",
-    "glob": "^14.0.4",
+    "glob": "^14.0.6",
     "lodash.once": "^4.1.1",
     "node-fetch": "^3.3.2",
     "overleaf-editor-core": "workspace:*",
-    "range-parser": "^1.3.0",
+    "range-parser": "^2.0.0",
     "tiny-async-pool": "^2.1.0"
   },
   "devDependencies": {
-    "@google-cloud/storage": "^8.4.0",
+    "@google-cloud/storage": "^9.0.0",
     "@types/node": "^26.6.6",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "mocha": "^12.0.3",
     "mocha-junit-reporter": "patch:mocha-junit-reporter@npm%3A2.2.1#~/.yarn/patches/mocha-junit-reporter-npm-2.2.1-e02a1e67a3.patch",
     "mocha-multi-reporters": "^1.5.2",
-    "mongodb": "7.8.0",
+    "mongodb": "7.9.1",
     "sinon": "22.1.0",
     "sinon-chai": "^4.0.1",
     "streamifier": "^0.1.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "5.1.0"
+    "vitest": "5.1.1"
   }
 }
