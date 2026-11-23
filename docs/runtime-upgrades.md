@@ -1,6 +1,7 @@
 # Runtime upgrades (10 November 2026)
 
-The Compose defaults now use MongoDB 9.0.4 and Redis 8.10.3 on Alpine Linux.
+The Compose defaults now use MongoDB 9.0.8 and Redis 8.10.3 on Alpine Linux,
+pinned by image digest (updated 23 November 2026 from MongoDB 9.0.4).
 The application image is built from this repository with Node.js 26, Ubuntu
 26.04 and TeX Live 2026. Updating these files does not upgrade running services.
 
@@ -35,7 +36,7 @@ Perform the following manually during an approved maintenance window:
    containers. Keep the original backup unchanged. Check the application's
    driver compatibility and exercise project editing, history and compilation
    against the rehearsal database.
-3. Cleanly stop MongoDB and replace its image with `mongo:9.0.4`. This Compose
+3. Cleanly stop MongoDB and replace its image with `mongo:9.0.8`. This Compose
    configuration has one replica-set member, so allow downtime. Multi-member
    deployments must follow MongoDB's secondary-first rolling procedure.
    Start MongoDB, check its logs and replica-set state, then start the upgraded
