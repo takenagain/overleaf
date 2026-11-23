@@ -26,7 +26,7 @@ services:
   mongo:
     restart: always
     # Existing databases require the staged upgrade in docs/runtime-upgrades.md.
-    image: mongo:9.0.4
+    image: mongo:9.0.8@sha256:b0c835c26e5997413e985000f1013c275377cd9607761c1784d486f6dd620b7f
     container_name: mongo
     command: "--replSet overleaf"
     volumes:
@@ -46,7 +46,7 @@ services:
 
   redis:
     restart: always
-    image: redis:8.10.3-alpine
+    image: redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
     container_name: redis
     volumes:
       - ${HOME}/${SHARELATEX_DATA_ROOT_DIR:-sharelatex}/redis_data:/data

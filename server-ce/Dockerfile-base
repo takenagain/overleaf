@@ -2,7 +2,7 @@
 # Overleaf Base Image (sharelatex/sharelatex-base)
 # --------------------------------------------------
 
-FROM phusion/baseimage:resolute-1.0.24
+FROM phusion/baseimage:resolute-1.0.26@sha256:121edb6bf05d08f4e0b357ed96fd22480a8260905c1edb5863a92b525ae3af2f
 
 # Makes sure LuaTex cache is writable
 # -----------------------------------
@@ -12,8 +12,8 @@ ENV TEXMFVAR=/var/lib/overleaf/tmp/texmf-var
 # ------------------------------------------
 ENV REBUILT_AFTER="2026-11-10"
 
-ARG NODE_VERSION=26.13.0
-ARG NPM_VERSION=12.2.2
+ARG NODE_VERSION=26.13.1
+ARG NPM_VERSION=12.2.3
 
 # Install dependencies
 # --------------------
