@@ -1,6 +1,6 @@
 import FileHandler from './FileHandler.js'
 import metrics from '@overleaf/metrics'
-import parseRange from 'range-parser'
+import { parse as parseRange } from 'range-parser'
 import Errors from './Errors.js'
 import { pipeline } from 'node:stream'
 import { parseReq } from '@overleaf/validation-tools'
@@ -137,11 +137,17 @@ function insertFile(req, res, next) {
 }
 
 function _getRange(header) {
+  // range-parser 2 returns { code, type, ranges }. Code bit 1 marks a
+  // malformed header; ranges holds only the satisfiable subranges.
   const parsed = parseRange(maxSizeInBytes, header)
-  if (parsed === -1 || parsed === -2 || parsed.type !== 'bytes') {
+  if (
+    parsed.code & 1 ||
+    parsed.type !== 'bytes' ||
+    parsed.ranges.length === 0
+  ) {
     return null
   } else {
-    const range = parsed[0]
+    const range = parsed.ranges[0]
     return { start: range.start, end: range.end }
   }
 }
