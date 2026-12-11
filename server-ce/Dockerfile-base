@@ -12,7 +12,7 @@ ENV TEXMFVAR=/var/lib/overleaf/tmp/texmf-var
 # ------------------------------------------
 ENV REBUILT_AFTER="2026-11-10"
 
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.15.0
 ARG NPM_VERSION=12.2.3
 
 # Install dependencies
